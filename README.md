@@ -7,7 +7,7 @@ Convert audio and video files in bulk with parallel processing and powered by ff
 - Video: MP4, MKV, AVI, MOV, WMV, WebM, FLV
 
 ## Download
-[Latest release](https://github.com/yourusername/AudioVideoConverter/releases/latest)
+[Latest release](https://github.com/gmilella12/magical-mistery-converter/releases/latest)
 
 ## Requirements
 macOS 12 or later
