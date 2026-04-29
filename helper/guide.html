@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Media Converter Help</title>
+  <style>
+    :root {
+      --bg: #1a1a1a;
+      --surface: #242424;
+      --surface2: #2e2e2e;
+      --accent: #4a9eff;
+      --accent2: #4a9eff;
+      --text: #e8e8e8;
+      --text-muted: #888;
+      --border: #383838;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Verdana", serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 40px 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      font-weight: normal;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 36px 0 14px;
+    }
+
+    h2.video { color: var(--accent2); }
+
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab {
+      padding: 10px 24px;
+      cursor: pointer;
+      font-family: "Verdana", serif;
+      font-size: 0.95rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .tab:hover { color: var(--text); }
+    .tab.active-audio { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab.active-video { color: var(--accent2); border-bottom-color: var(--accent2); }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    ol {
+      padding-left: 20px;
+    }
+
+    ol li {
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    p { margin-bottom: 10px; color: var(--text); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .setting-item {
+      background: var(--surface2);
+      border-radius: 6px;
+      padding: 12px 16px;
+    }
+
+    .setting-name {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .setting-name.video { color: var(--accent2); }
+
+    .setting-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .note {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .note.video { border-left-color: var(--accent2); }
+
+    .note strong { color: var(--text); }
+
+    .crf-bar {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 12px 0;
+      border-radius: 4px;
+      overflow: hidden;
+      height: 28px;
+    }
+
+    .crf-segment {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-family: monospace;
+      color: white;
+      height: 100%;
+    }
+
+    .crf-label-row {
+      display: flex;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .crf-label-row span { flex: 1; }
+    .crf-label-row span:last-child { text-align: right; }
+    .crf-label-row span:nth-child(2) { text-align: center; }
+  </style>
+</head>
+<body>
+
+  <h1>🎵🎬 Media Converter — Help</h1>
+
+  <div class="tab-bar">
+    <button class="tab active-audio" onclick="switchTab('audio', this)">🎵 Audio Converter</button>
+    <button class="tab" onclick="switchTab('video', this)">🎬 Video Converter</button>
+  </div>
+
+  <!-- AUDIO SECTION -->
+  <div class="section active" id="audio">
+
+    <h2>Getting started</h2>
+    <ol>
+      <li>Drag &amp; drop single files or entire folders, or add them manually using <strong>Add files</strong> or <strong>Add folder</strong>. Remove files with <strong>Clear all</strong> or <strong>Clear selected</strong>.</li>
+      <li>Select the output format. For MP3, you can also choose the bitrate (320 kbps by default).</li>
+      <li>Optionally, choose an output folder. If none is selected, converted files are saved next to the originals. Enable <strong>Delete after conversion</strong> to remove the source files automatically.</li>
+      <li>Click <strong>Convert all</strong> or <strong>Convert selected</strong> to start. Use <strong>Stop</strong> to cancel.</li>
+    </ol>
+
+    <h2>Format guide</h2>
+    <div class="settings-grid">
+      <div class="setting-item">
+        <div class="setting-name">MP3</div>
+        <div class="setting-desc">Lossy. Most compatible format. Good for music libraries and sharing. 320 kbps is the highest quality.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name">AAC / M4A</div>
+        <div class="setting-desc">Lossy. Better quality than MP3 at the same bitrate. Default on Apple devices.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name">OGG</div>
+        <div class="setting-desc">Lossy. Open format, great quality. Common on Linux and in games.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name">WAV</div>
+        <div class="setting-desc">Lossless. Uncompressed. Large files, perfect quality. Ideal for editing.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name">FLAC</div>
+        <div class="setting-desc">Lossless. Compressed without quality loss. Best for archiving music.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name">AIFF</div>
+        <div class="setting-desc">Lossless. Apple's uncompressed format. Equivalent to WAV, preferred in Logic Pro.</div>
+      </div>
+    </div>
+
+    <h2>Notes</h2>
+    <div class="note">
+      <strong>Lossy → lossless warning:</strong> Converting MP3, OGG, AAC or M4A to WAV, FLAC or AIFF does not improve quality. The data lost during original compression cannot be recovered — the output will simply be a lossless container holding a lossy source.
+    </div>
+    <div class="note">
+      <strong>Metadata:</strong> The conversion preserves all metadata. Not all FLAC tags have an AIFF equivalent, so some fields may not transfer when converting between those two formats.
+    </div>
+
+    <h2>Troubleshooting</h2>
+    <p>If a conversion fails, click <strong>Show detailed log</strong> and check the ffmpeg error output for that file. </p>
+
+  </div>
+
+  <!-- VIDEO SECTION -->
+  <div class="section" id="video">
+
+    <h2 class="video">Getting started</h2>
+    <ol>
+
+      <li>Drag &amp; drop single files or entire folders, or add them manually using <strong>Add files</strong> or <strong>Add folder</strong>. Remove files with <strong>Clear all</strong> or <strong>Clear selected</strong>.</li>
+      <li>Choose the output format and quality. For most uses, the defaults work well.</li>
+      <li>Optionally, expand <strong>Advanced settings</strong> to control codec, FPS, audio track, trim, and more.</li>
+      <li>Optionally, choose an output folder. If none is selected, converted files are saved next to the originals. Enable <strong>Delete after conversion</strong> to remove the source files automatically.</li>
+      <li>Click <strong>Convert all</strong> or <strong>Convert selected</strong> to start. Use <strong>Stop</strong> to cancel.</li>
+    </ol>
+
+    <h2 class="video">Format guide</h2>
+    <div class="settings-grid">
+      <div class="setting-item">
+        <div class="setting-name video">MP4</div>
+        <div class="setting-desc">Most compatible. Works everywhere. Best choice for sharing and general use.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name video">MKV</div>
+        <div class="setting-desc">Flexible container. Supports any codec, multiple audio/subtitle tracks. Great for archiving.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name video">MOV</div>
+        <div class="setting-desc">Apple's format. Native on macOS and iOS. Good for editing in Final Cut Pro.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name video">WebM</div>
+        <div class="setting-desc">Open format for the web. Small files, good quality. Uses VP9 or AV1 codec.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name video">AVI</div>
+        <div class="setting-desc">Older format. Wide compatibility but large files. Avoid unless specifically needed.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name video">WMV / FLV</div>
+        <div class="setting-desc">Legacy formats. Use only if the target device requires them.</div>
+      </div>
+    </div>
+
+    <h2 class="video">Quality (CRF)</h2>
+    <div class="card">
+      <div class="card-title">CRF — Constant Rate Factor</div>
+      <p style="font-size:0.9rem; color: var(--text-muted); margin-bottom: 12px;">Controls the tradeoff between file size and visual quality. Lower = better quality, larger file.</p>
+      <div class="crf-bar">
+        <div class="crf-segment" style="background:#2e7d32;">Lossless</div>
+        <div class="crf-segment" style="background:#558b2f;">High</div>
+        <div class="crf-segment" style="background:#f9a825;">Medium ✓</div>
+        <div class="crf-segment" style="background:#e65100;">Low</div>
+        <div class="crf-segment" style="background:#b71c1c;">Poor</div>
+      </div>
+      <div class="crf-label-row">
+        <span>Best quality / largest file</span>
+        <span>Default</span>
+        <span>Smallest file / worst quality</span>
+      </div>
+    </div>
+
+    <h2 class="video">Advanced settings</h2>
+    <div class="settings-grid">
+      <div class="setting-item">
+        <div class="setting-name video">Video codec</div>
+        <div class="setting-desc"><strong>H.264</strong> — best compatibility, fast.<br><strong>H.265</strong> — same quality at half the size, slower.<br><strong>VP9</strong> — open, good for web.<br><strong>AV1</strong> — best compression, very slow.<br><strong>ProRes</strong> — Apple professional, large files.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name video">Resolution</div>
+        <div class="setting-desc">Downscale the video. <strong>Original</strong> keeps the source resolution. Useful to reduce file size — e.g. downscaling 4K to 1080p cuts the file significantly.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name video">FPS</div>
+        <div class="setting-desc">Frames per second. <strong>Original</strong> keeps the source FPS. Change only if the target device requires a specific rate (e.g. 24 fps for film look).</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name video">Audio codec</div>
+        <div class="setting-desc"><strong>Copy</strong> — keeps the original audio untouched (fastest).<br><strong>AAC</strong> — standard for MP4.<br><strong>Opus</strong> — modern, efficient.<br><strong>FLAC</strong> — lossless audio track.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name video">Trim</div>
+        <div class="setting-desc">Cut the video to a specific time range. Format: <code style="color: var(--accent2);">HH:MM:SS</code>. Leave empty to keep the full duration.</div>
+      </div>
+      <div class="setting-item">
+        <div class="setting-name video">Hardware acceleration</div>
+        <div class="setting-desc">Uses your GPU to speed up encoding. Recommended if available. May not work on all systems — disable it if the conversion fails unexpectedly.</div>
+      </div>
+    </div>
+
+    <h2 class="video">Notes</h2>
+    <div class="note video">
+      <strong>Container vs codec:</strong> The file extension (MP4, MKV...) is just the container. The actual quality depends on the codec inside. H.265 in an MKV will look better than H.264 in an MP4 at the same file size.
+    </div>
+    <div class="note video">
+      <strong>AV1 encoding is slow:</strong> AV1 produces the smallest files but can be 10–20× slower than H.264. Use it only if file size is critical and you can wait.
+    </div>
+    <div class="note video">
+      <strong>Metadata:</strong> Metadata is preserved where supported by the output container. Some containers (e.g. WebM) have limited metadata support.
+    </div>
+
+    <h2 class="video">Troubleshooting</h2>
+    <p>If a conversion fails, click <strong>Show detailed log</strong> to see the full ffmpeg output. Common causes: unsupported codec for the chosen format, invalid trim timestamps, or hardware acceleration not supported on your system.</p>
+
+  </div>
+
+  <script>
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => {
+        t.classList.remove('active-audio', 'active-video');
+      });
+      document.getElementById(tab).classList.add('active');
+      btn.classList.add(tab === 'audio' ? 'active-audio' : 'active-video');
+    }
+  </script>
+
+</body>
+</html>
