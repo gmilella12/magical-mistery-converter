@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout,
-    QPushButton, QLabel,
+    QPushButton, QLabel, QScrollArea, QGroupBox,
     QComboBox, QTextEdit, QProgressBar, QSpinBox, QAbstractItemView,
     QCheckBox, QFrame
 )
@@ -33,6 +33,20 @@ class AudioConverter(Converter):
         layout = QVBoxLayout()
         layout.setContentsMargins(14, 14, 14, 14)
         layout.setSpacing(12)
+
+        container = QWidget()
+        container.setLayout(layout)
+
+        # wrap in scroll area
+        scroll = QScrollArea()
+        scroll.setWidget(container)
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)  # no border around scroll area
+
+        # set scroll area as the main layout
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.addWidget(scroll)
 
         main_row = QHBoxLayout()
         main_row.setSpacing(12)
@@ -126,8 +140,43 @@ class AudioConverter(Converter):
         settings.addWidget(self.bitrate_box)
 
         settings.setSpacing(12)
-
         layout.addLayout(settings)
+
+        # --- advance settings
+        advanced_btn = QCheckBox("Advanced settings")
+        advanced_btn.setFont(QFont("Arial", 16))
+
+        advanced_settings = QGroupBox()
+        advanced_settings.hide()  # hidden at start
+
+        advanced_btn.toggled.connect(advanced_settings.setVisible)
+
+        advanced_settings_layout = QVBoxLayout()
+        advanced_settings.setLayout(advanced_settings_layout)
+
+        samplerate_row = QHBoxLayout()
+        samplerate_row.addWidget(QLabel("Sample rate:"))
+        self.samplerate_box = QComboBox()
+        self.samplerate_box.addItems(["Original", "44100 Hz", "48000 Hz", "88200 Hz", "96000 Hz", "192000 Hz"])
+        samplerate_row.addWidget(self.samplerate_box)
+        advanced_settings_layout.addLayout(samplerate_row)
+        
+        bitdepth_raw = QHBoxLayout()
+        bitdepth_raw.addWidget(QLabel("Bit depth:"))
+        self.bitdepth_box = QComboBox()
+        self.bitdepth_box.addItems(["Original", "16 bit", "24 bit", "32 bit float"])
+        bitdepth_raw.addWidget(self.bitdepth_box)
+        advanced_settings_layout.addLayout(bitdepth_raw)
+
+        self.format_box.currentTextChanged.connect(self.update_advanced_ui)
+
+        layout.addWidget(advanced_btn)
+        layout.addWidget(advanced_settings)
+
+        advanced_settings_layout = QVBoxLayout()
+        advanced_settings.setLayout(advanced_settings_layout)
+
+        # ---
 
         output = QHBoxLayout()
         self.output_label = QLabel("Selected output folder: same as source")
@@ -221,6 +270,19 @@ class AudioConverter(Converter):
         else:
             self.bitrate_box.setEnabled(False)
 
+    def update_advanced_ui(self):
+        """
+       it enables the advance settings button in case of lossless conversion
+        """
+        fmt = self.format_box.currentText()
+
+        if fmt in {"wav", "flac", "aiff"}:
+            self.bitdepth_box.setEnabled(True)
+            self.samplerate_box.setEnabled(True)
+        else:
+            self.bitdepth_box.setEnabled(False)
+            self.samplerate_box.setEnabled(False)
+
     def build_cmd(self, file, output, fmt):
         ffmpeg_path = resource_path("ffmpeg")
         cmd = [
@@ -232,6 +294,20 @@ class AudioConverter(Converter):
         if fmt == "mp3":
             bitrate = self.bitrate_box.value()
             cmd += ["-b:a", f"{bitrate}k"]
+
+        samplerate = self.samplerate_box.currentText()
+        if samplerate != "Original":
+            cmd += ["-ar", samplerate.replace(" Hz", "")]
+
+        # bit depth
+        bitdepth_map = {
+            "16 bit": "pcm_s16le",
+            "24 bit": "pcm_s24le",
+            "32 bit float": "pcm_f32le",
+        }
+        bitdepth = self.bitdepth_box.currentText()
+        if bitdepth != "Original":
+            cmd += ["-c:a", bitdepth_map[bitdepth]]
 
         cmd.append(output)
         
