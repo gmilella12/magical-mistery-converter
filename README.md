@@ -15,3 +15,4 @@ macOS 12 or later
 ## Built with
 - PySide6
 - ffmpeg
+- ffprobe
