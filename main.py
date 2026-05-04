@@ -10,7 +10,7 @@ if sys.platform == "darwin":
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･Media Converter°❀⋆.ೃ࿔*:･°❀⋆.ೃ࿔*:･")
+        self.setWindowTitle("🍩🏪🛒 Kwik-E-Converter 🛒🏪🍩")
         self.resize(900, 600)
 
         self.audio_tab = AudioConverter()
